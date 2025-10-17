@@ -10,7 +10,8 @@ class DatabaseSeeder extends Seeder
     {
         // Aquí se llaman los seeders que quieres ejecutar
         $this->call([
-            AdminUserSeeder::class,
+            AdminUserSeeder::class, 
         ]);
+        $this->call(\Database\Seeders\RolesPermissionsUsersSeeder::class);
     }
 }
