@@ -10,16 +10,23 @@ return Application::configure(basePath: dirname(__DIR__))
         web: __DIR__.'/../routes/web.php',
         // ...
     )
-    ->withMiddleware(function ($middleware) {
-        $middleware->web(append: [
+    ->withMiddleware(function (Middleware $middleware) {
+        $middleware->alias([
+            'role'               => RoleMiddleware::class,
+            'role' => \App\Http\Middleware\RoleMiddleware::class,
+
+            'permission'         => PermissionMiddleware::class,
+            'role_or_permission' => RoleOrPermissionMiddleware::class,
             \App\Http\Middleware\HandleInertiaRequests::class, // si existe, no estorba
         ]);
     })
     ->withExceptions(function ($exceptions) {
         //
     })
+
+
+    
     ->withProviders([
         \App\Providers\FortifyBladeServiceProvider::class, // 👈 aquí
     ])
     ->create();
-

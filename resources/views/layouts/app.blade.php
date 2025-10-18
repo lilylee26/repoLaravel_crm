@@ -1,36 +1,86 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+<html lang="{{ str_replace('_','-',app()->getLocale()) }}" x-data="{ openSidebar:false }" class="h-full bg-gray-50">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title','CRM')</title>
+    @vite(['resources/css/app.css','resources/js/app.js'])
+</head>
+<body class="h-full text-gray-800">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+    <!-- Contenedor -->
+    <div class="min-h-screen flex">
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+        {{-- Sidebar (desktop: visible / mobile: lateral con overlay) --}}
+        <aside
+            class="fixed inset-y-0 left-0 z-30 w-64 bg-white border-r md:static md:translate-x-0 transform transition-transform duration-200"
+            :class="openSidebar ? 'translate-x-0' : '-translate-x-full md:translate-x-0'">
 
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100">
-            @include('layouts.navigation')
+            <div class="h-16 flex items-center px-6 border-b">
+                <span class="inline-flex items-center gap-2 font-semibold">
+                    {{-- Logo pequeño si quieres --}}
+                    <svg class="w-6 h-6 text-indigo-600" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+                    CRM
+                </span>
+            </div>
 
-            <!-- Page Heading -->
-            @isset($header)
-                <header class="bg-white shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
-                    </div>
-                </header>
-            @endisset
+            <nav class="p-4 space-y-1">
+                <a href="{{ route('dashboard') }}"
+                   class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-100 {{ request()->routeIs('dashboard') ? 'bg-gray-100 font-medium' : '' }}">
+                    <svg class="w-5 h-5 text-gray-500" viewBox="0 0 24 24" fill="currentColor"><path d="M4 13h7V4H4v9zm0 7h7v-5H4v5zm9 0h7V11h-7v9zm0-18v5h7V2h-7z"/></svg>
+                    Dashboard
+                </a>
 
-            <!-- Page Content -->
-            <main>
-                {{ $slot }}
+                <a href="{{ url('/usuarios') }}"
+                   class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-100">
+                    <svg class="w-5 h-5 text-gray-500" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg>
+                    Usuarios
+                </a>
+            </nav>
+
+            {{-- Pie del sidebar: perfil --}}
+            <div class="mt-auto p-4 border-t">
+                <div class="text-sm text-gray-500">Bienvenido,</div>
+                <div class="font-medium truncate">{{ auth()->user()->name }}</div>
+            </div>
+        </aside>
+
+        {{-- Overlay móvil --}}
+        <div
+            class="fixed inset-0 z-20 bg-black/30 md:hidden"
+            x-show="openSidebar"
+            x-transition.opacity
+            @click="openSidebar=false">
+        </div>
+
+        {{-- Panel derecho (Topbar + contenido) --}}
+        <div class="flex-1 flex flex-col min-w-0">
+
+            {{-- Topbar --}}
+            <header class="h-16 bg-white border-b flex items-center justify-between px-4 md:px-6">
+                <div class="flex items-center gap-2">
+                    <button class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded hover:bg-gray-100"
+                            @click="openSidebar = true"
+                            aria-label="Abrir menú">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+                    </button>
+                    <h1 class="text-lg md:text-xl font-semibold">@yield('page_title','Dashboard')</h1>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <span class="hidden sm:block text-sm text-gray-600">Hola, {{ auth()->user()->name }}</span>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button class="px-3 py-1.5 text-sm bg-gray-800 text-white rounded hover:bg-gray-700">Salir</button>
+                    </form>
+                </div>
+            </header>
+
+            {{-- Contenido --}}
+            <main class="p-4 md:p-6">
+                @yield('content')
             </main>
         </div>
-    </body>
+    </div>
+</body>
 </html>
