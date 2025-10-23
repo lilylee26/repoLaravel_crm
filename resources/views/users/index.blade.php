@@ -40,7 +40,7 @@
 
     {{-- DERECHA: Exportar + Añadir --}}
     <div class="flex items-center gap-2 md:justify-end">
-      <a href="{{ route('usuarios.export', request()->only(['role','q'])) }}"
+      <a href="{{ route('users.export', request()->only(['role','q'])) }}"
          class="inline-flex items-center gap-2 rounded-md border bg-white px-3 py-2 text-sm shadow-sm hover:bg-gray-50">
         {{-- icono download --}}
         <svg class="h-4 w-4 text-gray-700" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a1 1 0 011 1v8.586l2.293-2.293 1.414 1.414L12 16.414l-4.707-4.707 1.414-1.414L11 12.586V4a1 1 0 011-1z"/><path d="M5 18a1 1 0 011-1h12a1 1 0 110 2H6a1 1 0 01-1-1z"/></svg>
@@ -61,7 +61,7 @@
   
 
   {{-- 🔻 FILTROS EN DESKTOP (siempre visibles) --}}
-  <form method="GET" action="{{ route('usuarios.index') }}"
+  <form method="GET" action="{{ route('users.index') }}"
         class="mt-3 hidden grid-cols-12 gap-3 rounded-md border bg-white p-3 shadow md:grid">
     <div class="col-span-12 md:col-span-6">
       <label class="mb-1 block text-xs font-medium text-gray-600">Buscar</label>
@@ -93,7 +93,7 @@
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18v2H3zm4 6h10v2H7zm-2 6h14v2H5z"/></svg>
         Filtrar
       </button>
-      <a href="{{ route('usuarios.index') }}"
+      <a href="{{ route('users.index') }}"
          class="inline-flex items-center gap-2 rounded-md border bg-white px-4 py-2 text-sm hover:bg-gray-50">
         <svg class="h-4 w-4 text-gray-600" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5h14v2H5zm0 6h10v2H5zm0 6h14v2H5z"/></svg>
         Limpiar
@@ -102,7 +102,7 @@
   </form>
 
   {{-- 🔻 FILTROS EN MÓVIL (acordeón) --}}
-  <form method="GET" action="{{ route('usuarios.index') }}"
+  <form method="GET" action="{{ route('users.index') }}"
         x-show="openFilters" x-collapse class="mt-3 grid grid-cols-1 gap-3 rounded-md border bg-white p-3 shadow md:hidden">
     <div>
       <label class="mb-1 block text-xs font-medium text-gray-600">Buscar</label>
@@ -124,7 +124,7 @@
       <button class="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500">
         Filtrar
       </button>
-      <a href="{{ route('usuarios.index') }}"
+      <a href="{{ route('users.index') }}"
          class="inline-flex items-center justify-center gap-2 rounded-md border bg-white px-4 py-2 text-sm hover:bg-gray-50">
         Limpiar
       </a>

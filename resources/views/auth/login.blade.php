@@ -2,9 +2,9 @@
 
 @section('content')
 
-<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-50 to-purple-50 p-4">
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-50 to-purple-50 p-2">
   <div class="w-full max-w-md">
-    <div class="flex justify-center mb-6">
+    <div class="flex justify-center mb-2">
       <svg class="w-12 h-12 text-indigo-600" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l9 4.9v9.8L12 22 3 16.7V6.9L12 2z"/></svg>
     </div>
 
@@ -22,7 +22,7 @@
         </div>
       @endif
 
-      <form method="POST" action="{{ route('login') }}" class="space-y-4">
+      <form method="POST" action="{{ route('login') }}" class="space-y-3">
         @csrf
 
         <div>
