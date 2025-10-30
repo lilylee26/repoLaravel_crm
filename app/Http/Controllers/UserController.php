@@ -28,7 +28,7 @@ class UserController extends Controller
             })
             ->with('roles')
             ->orderByDesc('id')
-            ->paginate(10)
+            ->paginate(4)
             ->withQueryString();
 
         $roles = Role::pluck('name')->toArray(); // ['admin','gerente','empleado',…]
