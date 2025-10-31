@@ -1,5 +1,8 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_','-',app()->getLocale()) }}" x-data="{ openSidebar:false }" class="h-full bg-gray-50">
+<html lang="{{ str_replace('_','-',app()->getLocale()) }}" 
+      x-data="{ openSidebar:false, openUsers:false }"
+      class="h-full bg-gray-50">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,11 +34,38 @@
                     Dashboard
                 </a>
 
-                <a href="{{ url('/usuarios ') }}"
-                   class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-100">
-                    <svg class="w-5 h-5 text-gray-500" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg>
-                    Usuarios
-                </a>
+                {{-- Usuarios con submenú --}}
+<div class="space-y-1">
+  <button
+      @click="openUsers = !openUsers"
+      class="flex w-full items-center justify-between gap-2 px-3 py-2 rounded hover:bg-gray-100 transition"
+  >
+      <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-gray-500" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/>
+          </svg>
+          <span>Usuarios</span>
+      </div>
+      {{-- Icono flecha --}}
+      <svg :class="openUsers ? 'rotate-90 text-indigo-600' : 'text-gray-400'" class="w-4 h-4 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M6 6L14 10L6 14V6Z" clip-rule="evenodd" />
+      </svg>
+  </button>
+
+  {{-- Submenú desplegable --}}
+  <div x-show="openUsers" x-collapse class="pl-6 space-y-1">
+      <a href="{{ url('/usuarios') }}"
+         class="block px-3 py-2 text-sm rounded hover:bg-gray-100">Lista de usuarios</a>
+
+      @role('admin')
+      <a href="{{ route('roles.index') }}"
+         class="block px-3 py-2 text-sm rounded hover:bg-gray-100">Roles</a>
+      <a href="{{ route('permissions.index') }}"
+         class="block px-3 py-2 text-sm rounded hover:bg-gray-100">Permisos</a>
+      @endrole
+  </div>
+</div>
+
             </nav>
 
             {{-- Pie del sidebar: perfil --}}
